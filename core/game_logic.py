@@ -2,10 +2,24 @@ from core.deck import *
 from core.player_io import *
 def calculate_hand_value(hand: list[dict]) -> int:
     dict_ranks={"A":1,"2":2,"3":3,"4":4,"5":5,"6":6,"7":7,"8":8,"9":9,"10":10,"J":10,"Q":10,"K":10}
-    value_hand=0
+    value_hand1=0
+    value_hand2=0
+    get_ace=False
     for card in hand:
-        value_hand+=dict_ranks[card["rank"]]
-    return value_hand
+        if not get_ace:
+            if dict_ranks[card["rank"]]!= 1:
+                value_hand1+=dict_ranks[card["rank"]]
+                value_hand2+=dict_ranks[card["rank"]]
+            else:
+                get_ace=True
+                value_hand1+=1
+                value_hand2+=11
+        else:
+            value_hand1+=dict_ranks[card["rank"]]
+            value_hand2+=dict_ranks[card["rank"]]
+    if value_hand2<=21 and value_hand2>value_hand1:
+        value_hand1=value_hand2
+    return value_hand1
 
 def deal_two_each(deck: list[dict], player: dict, dealer: dict) -> None:
     player["hand"].append(deck.pop())
